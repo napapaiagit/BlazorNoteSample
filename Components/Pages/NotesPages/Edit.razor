@@ -1,0 +1,109 @@
+﻿@page "/notes/edit"
+@using Microsoft.EntityFrameworkCore
+@using BlazorNoteApp.Models
+@inject IDbContextFactory<BlazorNoteApp.Data.BlazorNoteAppContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit Note</h1>
+
+<h2>Notes</h2>
+<hr />
+@if (Notes is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Notes" OnValidSubmit="UpdateNotes" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Notes.Id" value="@Notes.Id" />
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title:</label>
+                    <InputText id="title" @bind-Value="Notes.Title" class="form-control" aria-required="true"/>
+                    <ValidationMessage For="() => Notes.Title" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="content" class="form-label">Content:</label>
+                    <InputText id="content" @bind-Value="Notes.Content" class="form-control" aria-required="true"/>
+                    <ValidationMessage For="() => Notes.Content" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="priority" class="form-label">Priority:</label>
+                    <InputSelect id="priority" @bind-Value="Notes.Priority" class="form-control" aria-required="true">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </InputSelect>
+                    <ValidationMessage For="() => Notes.Priority" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="createddate" class="form-label">CreatedDate:</label>
+                    <InputDate id="createddate" @bind-Value="Notes.CreatedDate" Format="yyyy-MM-dd" class="form-control" />
+                    <ValidationMessage For="() => Notes.CreatedDate" class="text-danger" />
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private Guid Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Notes? Notes { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Notes ??= await context.Notes.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (Notes is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateNotes()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Notes!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!NotesExists(Notes!.Id))
+            {
+                NavigationManager.NavigateTo("notfound");
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/");
+    }
+
+    private bool NotesExists(Guid id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Notes.Any(e => e.Id == id);
+    }
+}

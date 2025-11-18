@@ -1,0 +1,181 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Projects\\BlazorNoteApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\components\\pages\\notespages\\delete.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:components\\pages\\notespages\\delete.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\components\\pages\\notespages\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:components\\pages\\notespages\\details.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\components\\pages\\notespages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:components\\pages\\notespages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\components\\pages\\notespages\\edit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:components\\pages\\notespages\\edit.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\components\\pages\\notespages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:components\\pages\\notespages\\create.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\models\\notes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:models\\notes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\blazornoteapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:blazornoteapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|d:\\projects\\blazornoteapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1508BFAC-B9ED-42FB-98B9-D0EA3D830B74}|BlazorNoteApp.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Details.razor",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Details.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\NotesPages\\Details.razor",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Details.razor",
+              "RelativeToolTip": "Components\\Pages\\NotesPages\\Details.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T14:50:11.151Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Edit.razor",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Edit.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\NotesPages\\Edit.razor",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Edit.razor",
+              "RelativeToolTip": "Components\\Pages\\NotesPages\\Edit.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T14:49:01.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Delete.razor",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Delete.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\NotesPages\\Delete.razor",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Delete.razor",
+              "RelativeToolTip": "Components\\Pages\\NotesPages\\Delete.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T14:47:27.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.razor",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Index.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\NotesPages\\Index.razor",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Index.razor",
+              "RelativeToolTip": "Components\\Pages\\NotesPages\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T14:47:32.813Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.razor",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Create.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\NotesPages\\Create.razor",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Components\\Pages\\NotesPages\\Create.razor",
+              "RelativeToolTip": "Components\\Pages\\NotesPages\\Create.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-18T14:46:50.213Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Notes.cs",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Models\\Notes.cs",
+              "RelativeDocumentMoniker": "Models\\Notes.cs",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Models\\Notes.cs",
+              "RelativeToolTip": "Models\\Notes.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T14:16:34.051Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-18T13:57:43.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BlazorNoteApp",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\BlazorNoteApp.csproj",
+              "RelativeDocumentMoniker": "BlazorNoteApp.csproj",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\BlazorNoteApp.csproj",
+              "RelativeToolTip": "BlazorNoteApp.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-18T14:14:56.456Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Projects\\BlazorNoteApp\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\Projects\\BlazorNoteApp\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-18T13:58:27.549Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

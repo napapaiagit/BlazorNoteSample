@@ -1,0 +1,65 @@
+﻿@page "/notes/create"
+@using Microsoft.EntityFrameworkCore
+@using BlazorNoteApp.Models
+@inject IDbContextFactory<BlazorNoteApp.Data.BlazorNoteAppContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create Note</h1>
+
+<h2>Notes</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Notes" OnValidSubmit="AddNotes" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="title" class="form-label">Title:</label> 
+                <InputText id="title" @bind-Value="Notes.Title" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => Notes.Title" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="content" class="form-label">Content:</label> 
+                <InputText id="content" @bind-Value="Notes.Content" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => Notes.Content" class="text-danger" /> 
+            </div>
+            <div class="mb-3">
+                <label for="priority" class="form-label">Priority:</label>
+                <InputSelect id="priority" @bind-Value="Notes.Priority" class="form-control" aria-required="true">
+                    <option value="">-- Select Priority --</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    </InputSelect>
+                <ValidationMessage For="() => Notes.CreatedDate" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="createddate" class="form-label">CreatedDate:</label> 
+                <InputDate id="createddate" @bind-Value="Notes.CreatedDate" class="form-control" /> 
+                <ValidationMessage For="() => Notes.CreatedDate" class="text-danger" /> 
+            </div>        
+              
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Notes Notes { get; set; } = new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddNotes()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Notes.Add(Notes);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/");
+    }
+}

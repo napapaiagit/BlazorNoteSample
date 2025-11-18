@@ -1,0 +1,68 @@
+﻿@page "/notes/delete"
+@using Microsoft.EntityFrameworkCore
+@using BlazorNoteApp.Models
+@inject IDbContextFactory<BlazorNoteApp.Data.BlazorNoteAppContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Delete</PageTitle>
+
+<h1>Delete Note</h1>
+
+<p>Are you sure you want to delete this?</p>
+<div>
+    <h2>Notes</h2>
+    <hr />
+    @if (notes is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Title</dt>
+            <dd class="col-sm-10">@notes.Title</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Content</dt>
+            <dd class="col-sm-10">@notes.Content</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">Priority</dt>
+            <dd class="col-sm-10">@notes.Priority</dd>
+        </dl>
+        <dl class="row">
+            <dt class="col-sm-2">CreatedDate</dt>
+            <dd class="col-sm-10">@notes.CreatedDate</dd>
+        </dl>
+      
+        <EditForm method="post" Model="notes" OnValidSubmit="DeleteNotes" FormName="delete" Enhance>
+            <button type="submit" class="btn btn-danger" disabled="@(notes is null)">Delete</button> |
+            <a href="/">Back to List</a>
+        </EditForm>
+    }
+</div>
+
+@code {
+    private Notes? notes;
+
+    [SupplyParameterFromQuery]
+    private Guid Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        notes = await context.Notes.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (notes is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+
+    private async Task DeleteNotes()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Notes.Remove(notes!);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/");
+    }
+}

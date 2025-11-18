@@ -1,0 +1,53 @@
+﻿@page "/notes/details"
+@using Microsoft.EntityFrameworkCore
+@using BlazorNoteApp.Models
+@inject IDbContextFactory<BlazorNoteApp.Data.BlazorNoteAppContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Note Details</h1>
+
+<div>
+    <h2>Notes</h2>
+    <hr />
+    @if (notes is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Title</dt>
+            <dd class="col-sm-10">@notes.Title</dd>
+            <dt class="col-sm-2">Content</dt>
+            <dd class="col-sm-10">@notes.Content</dd>
+            <dt class="col-sm-2">Priority</dt>
+            <dd class="col-sm-10">@notes.Priority</dd>
+            <dt class="col-sm-2">Date</dt>
+            <dd class="col-sm-10">@notes.CreatedDate</dd>
+            
+        </dl>
+        <div>
+            <a href="@($"/notes/edit?id={notes.Id}")">Edit</a> |
+            <a href="@($"/")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Notes? notes;
+
+    [SupplyParameterFromQuery]
+    private Guid Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        notes = await context.Notes.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (notes is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}

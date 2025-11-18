@@ -1,0 +1,70 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using BlazorNoteApp.Models
+@using BlazorNoteApp.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<BlazorNoteApp.Data.BlazorNoteAppContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>List of Notes</h1>
+<div class="row">
+    <div class="col">
+        <label for="txtSearch">Search by Title</label>
+        <input type="text" id="txtSearch" @bind="searchTerm" @bind:event="oninput" class="form-control" />
+    </div>
+</div>
+<p>
+    <a href="notes/create" >Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="FilteredNotes" Pagination="pagination" >
+    
+    <PropertyColumn Property="notes => notes.Title" />
+    <PropertyColumn Property="notes => notes.Content" />
+        <!-- Priority column with conditional background color -->
+        <TemplateColumn Title="Priority" Context="notes">
+            <div style="background-color:@PriorityColor(notes.Priority); padding:4px">
+                @notes.Priority
+            </div>
+        </TemplateColumn>
+
+    <PropertyColumn Property="notes => notes.CreatedDate" Format="yyyy-MM-dd" Sortable="true" IsDefaultSortColumn InitialSortDirection="SortDirection.Descending" />
+   
+
+    <TemplateColumn Context="notes">    
+       
+        <a href="@($"notes/edit?id={notes.Id}")">Edit</a> |
+        <a href="@($"notes/details?id={notes.Id}")">Details</a> |
+        <a href="@($"notes/delete?id={notes.Id}")">Delete</a>
+        
+    </TemplateColumn>
+    
+</QuickGrid>
+<Paginator State="pagination" />
+@code {
+    private BlazorNoteAppContext context = default!;
+    private PaginationState pagination = new PaginationState {ItemsPerPage=5};
+
+    private string? searchTerm;
+
+    private IQueryable<Notes> FilteredNotes => string.IsNullOrWhiteSpace(searchTerm)
+        ? context.Notes
+        : context.Notes.Where(n => n.Title!.Contains(searchTerm));
+
+    private string PriorityColor(string priority)
+    {
+        if (priority == "High") return "#c8e6c9"; // light green
+        if (priority == "Medium") return "#fff9c4"; // light yellow
+        return "#ffcdd2"; // light red
+    }
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}
