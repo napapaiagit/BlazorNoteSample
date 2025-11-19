@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorNoteApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb4a07b1a008417305aece972fce5cb4f0b6b427")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorNoteApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorNoteApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
